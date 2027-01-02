@@ -574,6 +574,8 @@ blob_fixups: blob_fixups_user_type = {
             rb'/data/local/tmp/objecttrack_params\.json',
             b'/data/vendor/camera/objecttrack.json'.ljust(39, b'\0'),
         ),
+    'vendor/bin/init.kernel.post_boot-memory.sh': blob_fixup()
+        .regex_replace(r'(?m)^([ \t]*ra_kb=)512$', r'\g<1>128'),
     'vendor/etc/sensors/hals.conf': blob_fixup()
         .regex_replace(r'sensors\.qsh\.so', 'sensors.qsh_wrapper.so')
         .regex_replace(r'(?m)^(vl53l8\.hal@2\.0\.so|sensors\.ultrasoundproximity\.so)\n', ''),
